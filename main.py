@@ -1,5 +1,4 @@
 from typing import Any
-
 from dotenv import load_dotenv
 from langchain import hub
 from langchain.agents import AgentExecutor, create_react_agent
@@ -9,7 +8,6 @@ from langchain_experimental.tools import PythonREPLTool
 from langchain_openai import ChatOpenAI
 
 load_dotenv()
-
 
 def main():
     print("Start...")
@@ -40,8 +38,6 @@ def main():
         verbose=True,
         allow_dangerous_code=True
     )
-
-    ################################ Router Grand Agent ########################################################
 
     def python_agent_executor_wrapper(original_prompt: str) -> dict[str, Any]:
         return python_agent_executor.invoke({"input": original_prompt})
